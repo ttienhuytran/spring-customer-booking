@@ -8,20 +8,31 @@ package com.example.customer_booking.dto.request;
 //        "customerId": 1
 //}
 
-import jakarta.persistence.Column;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class BookingRequestDTO {
+
+    @NotBlank
+    @Size(max=150)
     private String movieName;
 
+    @NotNull
     private LocalDateTime showTime;
 
+    @NotBlank
+    @Size(max = 20)
     private String seatNumber;
 
+    @NotNull
+    @Positive
+    @Digits(integer = 10, fraction = 2)
     private BigDecimal totalPrice;
 
+    @NotNull
+    @Positive
     private Long customerId;
 
     // ==================== CONSTRUCTOR ====================

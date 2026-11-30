@@ -1,8 +1,8 @@
 # TODO – Customer Booking System
 
 ## 1. Validation
-- [ ] Implement Bean Validation for API 5 – Create Booking
-- [ ] Test edge cases for BookingRequestDTO
+- [x] Implement Bean Validation for API 5 – Create Booking
+- [x] Test edge cases for BookingRequestDTO
 - [ ] Implement Bean Validation for API 9 – Update Booking Status
 - [ ] Review validation requirements for all APIs
 

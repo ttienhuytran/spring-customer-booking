@@ -3,6 +3,7 @@ package com.example.customer_booking.controller;
 import com.example.customer_booking.dto.request.BookingRequestDTO;
 import com.example.customer_booking.dto.response.BookingResponseDTO;
 import com.example.customer_booking.service.BookingService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,7 @@ public class BookingController {
 
     // ==================== 1. CREATE NEW BOOKING WITH CUSTOMER ====================
     @PostMapping
-    public ResponseEntity<BookingResponseDTO> createBooking(@RequestBody BookingRequestDTO requestDTO) {
+    public ResponseEntity<BookingResponseDTO> createBooking(@Valid @RequestBody BookingRequestDTO requestDTO) {
         BookingResponseDTO responseDTO = bookingService.createBooking(requestDTO);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
